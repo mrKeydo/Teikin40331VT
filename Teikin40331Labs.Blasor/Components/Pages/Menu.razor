@@ -1,0 +1,30 @@
+﻿@page "/menu"
+@using Teikin40331Labs.Blasor.Services
+@using Teikin40331Labs.Domain.Entites
+@rendermode InteractiveServer
+
+<h3>Menu</h3>
+
+<CascadingValue Value="ProductService">
+    <BookList BookSelected="OnBookSelected" />
+    <Pager />
+</CascadingValue>
+
+<BookDetails Book="SelectedBook" />
+
+@code {
+    [Inject]
+    IProductService<Book> ProductService { get; set; }
+
+    public Book SelectedBook { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ProductService.GetProducts(1);
+    }
+
+    private void OnBookSelected(int id)
+    {
+        SelectedBook = ProductService.Products.FirstOrDefault(b => b.Id == id);
+    }
+}

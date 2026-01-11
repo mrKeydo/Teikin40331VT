@@ -1,0 +1,42 @@
+﻿@page
+@model Teikin40331Labs.UI.Areas.Admin.Pages.Books.IndexModel
+
+@{
+    ViewData["Title"] = "Список книг";
+}
+
+<h1>Список книг</h1>
+
+<a class="btn btn-success mb-3" asp-page="Create">Добавить книгу</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Рейтинг</th>
+            <th>Обложка</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model.Books)
+        {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.Author?.Name</td>
+                    <td>@book.Rating</td>
+                    <td>
+                    @if (!string.IsNullOrEmpty(book.CoverImage))
+                    {
+                                <img src="~/@book.CoverImage" width="50" />
+                    }
+                    </td>
+                    <td>
+                        <a class="btn btn-primary btn-sm" asp-page="Edit" asp-route-id="@book.Id">Редактировать</a>
+                        <a class="btn btn-danger btn-sm" asp-page="Delete" asp-route-id="@book.Id">Удалить</a>
+                    </td>
+                </tr>
+        }
+    </tbody>
+</table>

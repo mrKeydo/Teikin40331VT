@@ -1,0 +1,15 @@
+﻿@page
+@model Teikin40331Labs.UI.Areas.Admin.Pages.Books.DeleteModel
+@{
+    ViewData["Title"] = "Удалить книгу";
+}
+
+<h1>Удалить книгу</h1>
+
+<p>Вы уверены, что хотите удалить книгу <strong>@Model.Title</strong>?</p>
+
+<form method="post">
+    <input type="hidden" asp-for="BookId" />
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a class="btn btn-secondary" asp-page="Index">Отмена</a>
+</form>

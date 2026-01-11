@@ -1,0 +1,38 @@
+﻿@page "{id:int}"
+@model Teikin40331Labs.UI.Areas.Admin.Pages.Books.EditModel
+@{
+    ViewData["Title"] = "Редактировать книгу";
+}
+
+<h1>Редактировать книгу</h1>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">Название</label>
+        <input class="form-control" asp-for="Book.Title" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Описание</label>
+        <textarea class="form-control" asp-for="Book.Description"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Рейтинг</label>
+        <input type="number" class="form-control" asp-for="Book.Rating" min="1" max="10" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Автор</label>
+        <select class="form-select" asp-for="Book.AuthorId" asp-items="@(new SelectList(Model.Authors, "Id", "Name"))"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Обложка</label>
+        <input type="file" class="form-control" asp-for="CoverFile" />
+        @if (!string.IsNullOrEmpty(Model.Book.CoverImage))
+        {
+                <div class="mt-2">
+                    <img src="~/@Model.Book.CoverImage" width="100" />
+                </div>
+        }
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-secondary" asp-page="Index">Отмена</a>
+</form>

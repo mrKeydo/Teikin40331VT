@@ -1,0 +1,26 @@
+﻿@using Teikin40331Labs.Domain.Entites;
+
+@if (Book != null)
+{
+        <div class="card mt-5" style="width: 18rem;">
+        @if (!string.IsNullOrEmpty(Book.CoverImage))
+        {
+                   <img src="@Book.CoverImage" class="card-img-top" alt="@Book.Title" />
+
+        }
+            <div class="card-body">
+                <h5 class="card-title">@Book.Title</h5>
+                <p class="card-text">@Book.Description</p>
+                <p><strong>Рейтинг:</strong> @Book.Rating</p>
+                <p><strong>Автор:</strong> @Book.Author?.Name</p>
+            </div>
+        </div>
+}
+
+@code {
+    [Parameter]
+    public Book Book { get; set; }
+
+    [Parameter]
+    public EventCallback<Book> BookChanged { get; set; }
+}

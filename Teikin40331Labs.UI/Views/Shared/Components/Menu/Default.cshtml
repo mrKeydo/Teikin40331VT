@@ -1,0 +1,19 @@
+﻿@{
+    string controller = ViewData["Controller"]?.ToString()?.ToLower() ?? "";
+    string area = ViewData["Area"]?.ToString()?.ToLower() ?? "";
+    string page = ViewData["Page"]?.ToString()?.ToLower() ?? ""; // для Razor Pages
+}
+
+<a class="navbar-brand @(controller == "home" && area == "" ? "active" : "")"
+   asp-controller="Home" asp-action="Index">WebLabsV04_2</a>
+
+<div class="navbar-nav">
+    <a class="nav-item nav-link @(controller == "home" && area == "" ? "active" : "")"
+       asp-area="" asp-controller="Home" asp-action="Index">Лб 1</a>
+
+    <a class="nav-item nav-link @(controller == "book" && area == "" ? "active" : "")"
+       asp-area="" asp-controller="Book" asp-action="Index">Каталог</a>
+
+    <a class="nav-item nav-link @(area == "admin" ? "active" : "")"
+       asp-area="Admin" asp-page="/Books/Index">Администрирование</a>
+</div>

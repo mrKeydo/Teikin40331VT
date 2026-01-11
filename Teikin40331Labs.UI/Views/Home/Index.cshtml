@@ -1,0 +1,74 @@
+﻿@{
+    ViewBag.Title = "Index";
+}
+
+<main class="container mt-4">
+
+    <h2>Лабораторная работа 1</h2>
+
+    <h4 class="mt-4">Список</h4>
+    <ol type="A">
+        <li>элемент 1 списка</li>
+        <li>элемент 2 списка</li>
+    </ol>
+
+    <hr />
+
+    <h4 class="mt-4">Форма</h4>
+
+    <form method="get" class="mt-3">
+
+        <!-- Чек-боксы -->
+        <div class="mb-3">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="cb1" name="checkbox1">
+                <label class="form-check-label" for="cb1">Чек-бокс 1</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="cb2" name="checkbox2">
+                <label class="form-check-label" for="cb2">Чек-бокс 2</label>
+            </div>
+        </div>
+
+        <!-- Радио-кнопки -->
+        <div class="mb-3">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="r1" name="radio" value="1" checked>
+                <label class="form-check-label" for="r1">Радио-1</label>
+            </div>
+
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="r2" name="radio" value="2">
+                <label class="form-check-label" for="r2">Радио-2</label>
+            </div>
+
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="r3" name="radio" value="3">
+                <label class="form-check-label" for="r3">Радио-3</label>
+            </div>
+        </div>
+
+
+        <div class="mb-3 row">
+            <label for="login" class="col-sm-2 col-form-label">Логин:</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" id="login" name="login" placeholder="Введите имя">
+            </div>
+        </div>
+
+       
+        <div class="mb-3 row">
+            <label for="password" class="col-sm-2 col-form-label">Пароль:</label>
+            <div class="col-sm-10">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Введите пароль">
+            </div>
+        </div>
+
+       
+        <button type="submit" class="btn btn-primary">Отправить</button>
+
+    </form>
+    <h1></h1>
+</main>
+
